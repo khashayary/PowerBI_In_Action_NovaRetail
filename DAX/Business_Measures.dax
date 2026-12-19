@@ -1,0 +1,75 @@
+// KayPowerHub | Power BI in Action
+// Webinar: 19 December 2026 | Khashayar Yazdani, MCT
+// Model measures only (not a DAX query). Create each measure individually.
+// Confirm Sales has been cleaned, DiscountPct is decimal, and DimDate is related.
+// Use RM currency for monetary measures and percentage format for margin and growth.
+
+// 1. Sales before discounts
+Gross Sales =
+SUMX(
+    Sales,
+    Sales[Quantity] * Sales[UnitPrice]
+)
+
+// 2. Revenue after discounts (round each transaction to the nearest cent)
+Net Sales =
+SUMX(
+    Sales,
+    ROUND(
+        Sales[Quantity] *
+        Sales[UnitPrice] *
+        (1 - Sales[DiscountPct]),
+        2
+    )
+)
+
+// 3. Transaction-level product cost
+Total Cost =
+SUMX(
+    Sales,
+    Sales[Quantity] * Sales[UnitCost]
+)
+
+// 4. Gross profit (excludes operating expenses)
+Gross Profit =
+[Net Sales] - [Total Cost]
+
+// 5. Gross profit margin: weighted ratio, not average of row margins
+Profit Margin % =
+DIVIDE(
+    [Gross Profit],
+    [Net Sales]
+)
+
+// 6. Count of distinct transactions
+Total Transactions =
+DISTINCTCOUNT(Sales[TransactionID])
+
+// 7. Total units sold
+Total Units Sold =
+SUM(Sales[Quantity])
+
+// 8. Discounts deducted from gross sales
+Total Discount =
+[Gross Sales] - [Net Sales]
+
+// 9. Previous year revenue for the date selection
+Sales LY =
+CALCULATE(
+    [Net Sales],
+    SAMEPERIODLASTYEAR(DimDate[Date])
+)
+
+// 10. Year-over-year net sales growth.
+// For the webinar comparison, select 1 Jan to 30 Nov 2026.
+// Do not compare the full 2025 year against incomplete 2026.
+Sales Growth % =
+IF(
+    ISBLANK([Net Sales]) ||
+    ISBLANK([Sales LY]),
+    BLANK(),
+    DIVIDE(
+        [Net Sales] - [Sales LY],
+        [Sales LY]
+    )
+)

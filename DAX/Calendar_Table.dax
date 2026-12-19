@@ -1,0 +1,20 @@
+// KayPowerHub | Power BI in Action
+// Webinar: 19 December 2026 | Khashayar Yazdani, MCT
+// In Power BI Desktop, select Modeling > New table and paste the expression.
+// Mark DimDate as a date table using [Date].
+// Sort [Month] by [Month Number], and [Year Month] by [Year Month Sort].
+// Create an active 1:* single-direction relationship: DimDate[Date] to Sales[OrderDate].
+// Full calendar years allow consistent classic time intelligence. Actual sales end 30 Nov 2026.
+
+DimDate =
+ADDCOLUMNS(
+    CALENDAR(
+        DATE(2025, 1, 1),
+        DATE(2026, 12, 31)
+    ),
+    "Year", YEAR([Date]),
+    "Month", FORMAT([Date], "MMM"),
+    "Month Number", MONTH([Date]),
+    "Year Month", FORMAT([Date], "MMM yyyy"),
+    "Year Month Sort", YEAR([Date]) * 100 + MONTH([Date])
+)

@@ -1,0 +1,108 @@
+{
+  "name": "NovaRetail Malaysia | KayPowerHub",
+  "dataColors": [
+    "#F2C811",
+    "#5CABC0",
+    "#7C92A9",
+    "#E4A168",
+    "#49A891",
+    "#9B83CF",
+    "#B5C6D5",
+    "#D2A700"
+  ],
+  "background": "#18232F",
+  "secondaryBackground": "#2D4052",
+  "foreground": "#F4F6F8",
+  "tableAccent": "#F2C811",
+  "good": "#49A891",
+  "neutral": "#F2C811",
+  "bad": "#E67A75",
+  "maximum": "#F2C811",
+  "center": "#7C92A9",
+  "minimum": "#394D63",
+  "null": "#687C91",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI",
+      "fontSize": 14,
+      "color": "#F4F6F8"
+    },
+    "header": {
+      "fontFace": "Segoe UI",
+      "fontSize": 12,
+      "color": "#F4F6F8"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#DCE6ED"
+    },
+    "callout": {
+      "fontFace": "Segoe UI",
+      "fontSize": 30,
+      "color": "#F2C811"
+    }
+  },
+  "visualStyles": {
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#18232F"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#101B26"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "pageSize": [
+          {
+            "pageSizeTypes": "Widescreen"
+          }
+        ]
+      }
+    },
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#2D4052"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "title": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#F4F6F8"
+              }
+            },
+            "fontSize": 12,
+            "fontFamily": "Segoe UI"
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ]
+      }
+    }
+  }
+}
